@@ -61,7 +61,8 @@
 }
 
 .sticky-order-button .button-icon {
-    font-size: 1.25rem;
+    width: 1.25rem;
+    height: 1.25rem;
 }
 
 .sticky-order-button .button-text {

@@ -64,7 +64,7 @@
 }
 
 .navbar-logo-img {
-    height: 80px;
+    height: 52px;
     width: auto;
     object-fit: contain;
     transition: opacity 0.3s ease;
@@ -109,37 +109,28 @@
     justify-content: center; /* Center the menu items */
 }
 
-.nav-menu.active {
-    /* Mobile: show dropdown menu */
-    position: fixed;
-    top: 60px;
-    left: 0;
-    right: 0;
-    background-color: var(--color-surface);
-    padding: 1rem;
-    transform: translateY(0);
-    opacity: 1;
-    visibility: visible;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    border-bottom: 1px solid var(--color-border);
+/* Extra links, hours and order button exist only in the mobile menu */
+.nav-mobile-only {
+    display: none !important;
 }
 
 .nav-links {
     list-style: none;
     display: flex;
     flex-direction: row; /* Desktop: horizontal */
-    gap: 2rem;
+    gap: 1.5rem;
     margin: 0;
     padding: 0;
 }
 
+/* Same heading font as the mobile menu */
 .nav-links a {
-    font-family: var(--font-body);
+    font-family: var(--font-display);
     color: var(--color-text);
     text-decoration: none;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     font-weight: 500;
+    white-space: nowrap;
     display: block;
     padding: 0.5rem;
     transition: color 0.3s ease;
@@ -194,8 +185,24 @@
    Matches section layout breakpoints for consistency.
    ======================================================================== */
 
-/* Tablet and below */
-@media (max-width: 768px) {
+/* Narrow desktops: keep five links, logo and button on one line */
+@media (min-width: 1024px) and (max-width: 1180px) {
+    .navbar {
+        padding-left: 4%;
+        padding-right: 4%;
+    }
+
+    .nav-links {
+        gap: 0.5rem;
+    }
+
+    .nav-links a {
+        font-size: 1.05rem;
+    }
+}
+
+/* Tablet and below: hamburger menu (five links need about 1000 px) */
+@media (max-width: 1023px) {
     .navbar {
         padding: 1rem var(--layout-padding-horizontal-tablet);
     }
@@ -209,48 +216,106 @@
         display: flex; /* Show hamburger on mobile */
     }
     
+    /* Mobile menu: panel hangs directly below the navbar (positioned
+       against .navbar), whatever height the navbar has */
     .nav-menu {
-        /* Mobile: hidden by default */
-        position: fixed;
-        top: 60px;
+        position: absolute;
+        top: 100%;
         left: 0;
         right: 0;
-        background-color: var(--color-surface);
-        padding: 1rem;
-        transform: translateY(-100%);
+        display: block;
+        max-height: calc(100vh - 100%);
+        max-height: calc(100dvh - 100%);
+        overflow-y: auto;
+        background-color: var(--color-bg);
+        padding: 0.5rem var(--layout-padding-horizontal-tablet) 2.5rem;
+        transform: translateY(-8px);
         opacity: 0;
         visibility: hidden;
-        transition: all 0.3s ease;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        border-bottom: 1px solid var(--color-border);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+        box-shadow: 0 12px 24px rgba(43, 27, 20, 0.18);
     }
-    
+
     .nav-menu.active {
-        /* Mobile: show when active */
         transform: translateY(0);
         opacity: 1;
         visibility: visible;
     }
-    
+
+    /* Painted eave band along the bottom edge of the open panel;
+       the navbar's own band is hidden while the menu is open */
+    .nav-menu::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 22px;
+        background: var(--band-eave) repeat-x left top / auto 22px;
+    }
+
+    .navbar:has(.nav-menu.active)::after {
+        display: none;
+    }
+
+    .nav-mobile-only {
+        display: revert !important;
+    }
+
     .nav-links {
-        flex-direction: column; /* Mobile: vertical */
-        gap: 1rem;
+        flex-direction: column;
+        gap: 0;
     }
-    
+
+    .nav-links li + li {
+        border-top: 1px solid var(--color-border);
+    }
+
+    .nav-links li:first-child {
+        border-top: 0;
+    }
+
     .nav-links a {
-        padding: 0.5rem;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 500;
+        padding: 0.85rem 0;
     }
-    
+
+    .nav-menu-info {
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+        border-top: 2px solid var(--color-gold);
+    }
+
+    .nav-menu-info p {
+        margin: 0 0 0.35rem;
+        max-width: none;
+        color: var(--color-text-muted);
+        font-size: 0.95rem;
+    }
+
+    .nav-menu-info .nav-menu-greeting {
+        color: var(--color-text);
+    }
+
+    .nav-menu-greeting [lang="bo"] {
+        color: var(--color-primary);
+        font-size: 1.2rem;
+        margin-right: 0.4rem;
+    }
+
     /* Hide desktop Bestellen button on mobile */
     .navbar-right .navbar-bestellen-btn {
         display: none;
     }
-    
-    /* Show Bestellen button in mobile menu */
-    .nav-menu .btn {
+
+    .nav-menu .nav-menu-order {
+        display: block;
         width: 100%;
-        max-width: 300px;
+        max-width: 320px;
         margin-top: 1rem;
+        text-align: center;
     }
 }
 
@@ -258,6 +323,11 @@
 @media (max-width: 480px) {
     .navbar {
         padding: 0.875rem var(--layout-padding-horizontal-mobile);
+    }
+
+    .nav-menu {
+        padding-left: var(--layout-padding-horizontal-mobile);
+        padding-right: var(--layout-padding-horizontal-mobile);
     }
 }
 

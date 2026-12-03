@@ -3,95 +3,8 @@ console.log('Willkommen im Lamu Momo Restaurant!');
 // Utility function for mobile detection
 function isMobile() {
     const width = window.innerWidth;
-    const mobile = width <= 768;
+    const mobile = width <= 1023; // matches the hamburger breakpoint in navbar.css
     return mobile;
-}
-
-// Load navbar into all pages
-async function loadNavbar() {
-    try {
-        const response = await fetch('navbar.html');
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        const navbarHtml = await response.text();
-        
-        if (!navbarHtml || navbarHtml.trim() === '') {
-            throw new Error('Navbar HTML is empty');
-        }
-        
-        // Find the navbar placeholder or create one
-        let navbarContainer = document.getElementById('navbar-container');
-        if (!navbarContainer) {
-            // If no placeholder exists, insert navbar at the beginning of body
-            const body = document.body;
-            const firstChild = body.firstChild;
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = navbarHtml;
-            const navbar = tempDiv.firstElementChild;
-            if (navbar) {
-                body.insertBefore(navbar, firstChild);
-            }
-        } else {
-            // Replace the container div with the actual navbar
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = navbarHtml;
-            const navbar = tempDiv.firstElementChild;
-            if (navbar && navbarContainer.parentNode) {
-                navbarContainer.parentNode.replaceChild(navbar, navbarContainer);
-            }
-        }
-    } catch (error) {
-        console.error('Error loading navbar:', error);
-        // Show visible error in development
-        const container = document.getElementById('navbar-container');
-        if (container) {
-            container.innerHTML = '<p style="color: red; padding: 1rem;">Error loading navbar. Please check console for details.</p>';
-        }
-    }
-}
-
-// Load footer into all pages
-async function loadFooter() {
-    try {
-        const response = await fetch('footer.html');
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        const footerHtml = await response.text();
-        
-        if (!footerHtml || footerHtml.trim() === '') {
-            throw new Error('Footer HTML is empty');
-        }
-        
-        // Find the footer placeholder or create one
-        let footerContainer = document.getElementById('footer-container');
-        if (!footerContainer) {
-            // If no placeholder exists, insert footer before the closing body tag
-            const body = document.body;
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = footerHtml;
-            const footer = tempDiv.firstElementChild;
-            if (footer) {
-                body.appendChild(footer);
-            }
-        } else {
-            // Replace the container div with the actual footer
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = footerHtml;
-            const footer = tempDiv.firstElementChild;
-            if (footer && footerContainer.parentNode) {
-                footerContainer.parentNode.replaceChild(footer, footerContainer);
-            }
-        }
-    } catch (error) {
-        console.error('Error loading footer:', error);
-        // Show visible error in development
-        const container = document.getElementById('footer-container');
-        if (container) {
-            container.innerHTML = '<p style="color: red; padding: 1rem;">Error loading footer. Please check console for details.</p>';
-        }
-    }
 }
 
 // Smooth scroll to anchors
@@ -179,17 +92,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     
-    // Load navbar and footer
-    console.log('Loading navbar and footer...');
-    Promise.all([loadNavbar(), loadFooter()]).then(() => {
-        console.log('Navbar and footer loaded successfully');
-        // Re-initialize smooth scroll for dynamically loaded navbar links
-        initSmoothScroll();
-        initLogoScroll();
-        
+    // Mobile menu (navbar and footer are part of each page's HTML)
+    {
         const hamburger = document.querySelector('.hamburger');
         const navMenu = document.querySelector('.nav-menu');
-        const navLinks = document.querySelectorAll('.nav-links a');
+        const navLinks = document.querySelectorAll('.nav-menu a');
         const body = document.body;
 
         // Create overlay element
@@ -198,15 +105,35 @@ document.addEventListener('DOMContentLoaded', () => {
         body.appendChild(overlay);
 
 
+        // Keep the button's screen-reader state in step with the menu
+        function setMenuState(open) {
+            hamburger.classList.toggle('active', open);
+            navMenu.classList.toggle('active', open);
+            overlay.classList.toggle('active', open);
+            body.style.overflow = open ? 'hidden' : '';
+            hamburger.setAttribute('aria-expanded', String(open));
+            hamburger.setAttribute('aria-label', open ? 'Menü schliessen' : 'Menü öffnen');
+        }
+
         // Toggle menu function (only works on mobile)
         function toggleMenu() {
             if (!isMobile()) return; // Don't toggle on desktop
-            
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-            overlay.classList.toggle('active');
-            body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+            const open = !navMenu.classList.contains('active');
+            setMenuState(open);
+            if (open) {
+                // Move keyboard focus into the menu once it is visible
+                const firstLink = navMenu.querySelector('a');
+                if (firstLink) setTimeout(() => firstLink.focus({ preventScroll: true }), 50);
+            }
         }
+
+        // Escape closes the menu and returns focus to the button
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+                setMenuState(false);
+                hamburger.focus();
+            }
+        });
 
         // Toggle menu on hamburger click (only on mobile)
         if (hamburger) {
@@ -233,13 +160,10 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('resize', () => {
             if (!isMobile() && navMenu.classList.contains('active')) {
                 // Close mobile menu when switching to desktop
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-                overlay.classList.remove('active');
-                body.style.overflow = '';
+                setMenuState(false);
             }
         });
-    });
+    }
 });
 
 // Auto-update copyright year

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="40" viewBox="0 0 170 40">
+  <!-- Plain prayer-flag colours in traditional order: blue, white, red,
+       green, yellow, hanging from a sagging string. Deliberately without
+       text or mantras. Repeats horizontally. -->
+  <path d="M0 4Q85 20 170 4" fill="none" stroke="#d9cfc0" stroke-width="1.2"/>
+  <rect x="5" y="6.9" width="24" height="24" fill="#2f6fb5"/>
+  <rect x="39" y="10.7" width="24" height="24" fill="#f4f1ea"/>
+  <rect x="73" y="12" width="24" height="24" fill="#b8322a"/>
+  <rect x="107" y="10.7" width="24" height="24" fill="#2e8b57"/>
+  <rect x="141" y="6.9" width="24" height="24" fill="#e3b232"/>
+</svg>

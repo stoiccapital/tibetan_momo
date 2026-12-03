@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="28" viewBox="0 0 24 28">
+  <!-- Painted eave band (Tibetan architecture): gold trim, row of painted
+       beam ends, cream line, then hanging lotus petals. Repeats horizontally. -->
+  <rect width="24" height="15" fill="#671913"/>
+  <rect width="24" height="2" fill="#c8952c"/>
+  <rect x="2" y="5" width="8" height="6" fill="#1d6b6e"/>
+  <rect x="14" y="5" width="8" height="6" fill="#c8952c"/>
+  <rect y="12" width="24" height="1.5" fill="#f3e4c4"/>
+  <path d="M0 15H12Q12 22 6 27.5Q0 22 0 15Z" fill="#1d6b6e"/>
+  <path d="M3 15H9Q9 19.5 6 23Q3 19.5 3 15Z" fill="#e9c46a"/>
+  <path d="M12 15H24Q24 22 18 27.5Q12 22 12 15Z" fill="#2f5e9e"/>
+  <path d="M15 15H21Q21 19.5 18 23Q15 19.5 15 15Z" fill="#f3e4c4"/>
+</svg>

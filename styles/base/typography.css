@@ -1,7 +1,8 @@
 /* ========================================
    Premium Typography System
    ========================================
-   Display Font: Playfair Display (headings)
+   Display Font: Fraunces (headings, soft hand-cut serif)
+   Tibetan script: Noto Serif Tibetan (accent lines, dish names)
    Body Font: Inter (paragraphs, UI)
    ======================================== */
 
@@ -37,9 +38,20 @@ h2[data-label]::before {
     font-size: 0.75rem;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: var(--color-turquoise);
     margin-bottom: 6px;
+    font-weight: 600;
+    /* short gold rule in front of the label, like thangka trim */
+    padding-left: 30px;
+    background: linear-gradient(var(--color-gold), var(--color-gold)) no-repeat left center / 22px 2px;
+}
+
+/* Tibetan script accents */
+[lang="bo"] {
+    font-family: var(--font-tibetan);
     font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.6;
 }
 
 /* H3 - Subtitles */

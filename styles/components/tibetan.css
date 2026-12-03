@@ -1,0 +1,132 @@
+/* ========================================
+   TIBETAN.CSS - Architectural ornaments
+   ========================================
+   1. Painted eave band (under the navbar, at the top of main sections)
+   2. Photos framed like Tibetan windows (dark frame, narrower at the top,
+      painted lintel band above the glass)
+   3. Footer in deep lapis blue with a plain prayer-flag strip
+   Images: images/ornament-eave-band.svg, images/ornament-prayer-flags.svg
+   ======================================== */
+
+:root {
+    --band-eave: url('../../images/ornament-eave-band.svg');
+    --band-flags: url('../../images/ornament-prayer-flags.svg');
+    --band-height: 28px;
+    --window-frame: #1d1512;
+    --window-taper: 16px;   /* how much narrower the frame is at the top, per side */
+    --color-lapis: #172440;
+}
+
+/* ---------- 1. Painted eave band ---------- */
+
+.navbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 14px;
+    background: var(--band-eave) repeat-x left top / auto 14px;
+    pointer-events: none;
+}
+
+#about,
+#menu,
+#service,
+#testimonials,
+#final-cta {
+    position: relative;
+}
+
+#about::before,
+#menu::before,
+#service::before,
+#testimonials::before,
+#final-cta::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: var(--band-height);
+    background: var(--band-eave) repeat-x left top / auto var(--band-height);
+    pointer-events: none;
+}
+
+/* ---------- 2. Photos as Tibetan windows ---------- */
+
+.menu-card-horizontal img,
+.gruppen-img {
+    box-sizing: border-box;
+    padding: 18px calc(var(--window-taper) + 8px) 12px;
+    background:
+        var(--band-eave) repeat-x left top / auto 14px,
+        var(--window-frame);
+    clip-path: polygon(var(--window-taper) 0, calc(100% - var(--window-taper)) 0, 100% 100%, 0 100%);
+    border-radius: 0 !important;
+}
+
+.gruppen-img {
+    --window-taper: 28px;
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 24px calc(var(--window-taper) + 12px) 18px;
+    background-size: auto 18px, auto;
+}
+
+/* ---------- 3. Footer: lapis blue with prayer flags ---------- */
+
+footer {
+    position: relative;
+    background-color: var(--color-lapis);
+    color: #f3ede4;
+    padding-top: calc(3rem + 40px);
+}
+
+footer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 40px;
+    background: var(--band-flags) repeat-x left top;
+}
+
+footer .address h3,
+footer .opening-hours h3,
+footer .contact-details h3 {
+    color: #e9c46a;
+}
+
+footer .address p,
+footer .opening-hours p,
+footer .contact-details p,
+footer .copyright p,
+footer .copyright a {
+    color: #f3ede4;
+}
+
+footer .copyright {
+    border-top-color: rgba(243, 237, 228, 0.2);
+}
+
+footer .copyright a:hover {
+    color: #e9c46a;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 768px) {
+    :root {
+        --band-height: 22px;
+        --window-taper: 10px;
+    }
+
+    .gruppen-img {
+        --window-taper: 14px;
+        padding: 16px calc(var(--window-taper) + 8px) 12px;
+        background-size: auto 12px, auto;
+    }
+}

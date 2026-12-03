@@ -1061,3 +1061,110 @@ footer {
     gap: var(--space-group) !important;
 }
 
+
+/* ========================================================================
+   TIBETAN ACCENTS
+   Gold = ornament (rules, top edges, stars), turquoise = labels and badges,
+   Tibetan script for greeting and dish names (lang="bo", see typography.css)
+   ======================================================================== */
+
+/* Line icons replacing emojis */
+.icon {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+    vertical-align: -0.18em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Hero: Tashi Delek greeting above the headline */
+.hero .hero-greeting {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.9rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-gold-soft);
+}
+
+.hero .hero-greeting [lang="bo"] {
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    color: #e9c46a; /* light saffron: 9:1 on the darkened hero photo */
+}
+
+.hero .hero-greeting-de {
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+}
+
+.hero-location {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    border-color: rgba(233, 196, 106, 0.55) !important;
+}
+
+.hero-location {
+    column-gap: 1.25rem;
+}
+
+.hero-location-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+}
+
+/* Cards get a gold top edge, like painted trim */
+.value-card,
+.service-card {
+    border-top: 3px solid var(--color-gold);
+}
+
+.stars {
+    color: var(--color-gold);
+}
+
+/* Menu: Tibetan dish name above the German name */
+.menu-card-content .dish-bo {
+    margin: 0 0 0.25rem;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+}
+
+.menu-card-content .dish-bo [lang="bo"] {
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    margin-right: 0.35rem;
+}
+
+.badge-veg {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 0.4rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: var(--color-turquoise-soft);
+    color: var(--color-turquoise);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+/* Final CTA farewell line */
+.final-cta .final-cta-farewell {
+    color: var(--color-text-muted);
+}
+
+.final-cta .final-cta-farewell [lang="bo"] {
+    color: var(--color-primary);
+    font-size: 1.2rem;
+    margin-right: 0.4rem;
+}

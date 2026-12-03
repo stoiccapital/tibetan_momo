@@ -17,8 +17,9 @@
     /* ========================================================================
        Typography System
        ======================================================================== */
-    --font-display: "Playfair Display", serif;
+    --font-display: "Fraunces", Georgia, serif;
     --font-body: "Inter", sans-serif;
+    --font-tibetan: "Noto Serif Tibetan", "Jomolhari", serif;
     --line-height-base: 1.65;
     --line-height-tight: 1.2;
     --letter-spacing-wide: 0.06em;
@@ -78,7 +79,19 @@
     --color-primary-lighter: #f4e6e4;
     --color-primary-soft: rgba(103, 25, 19, 0.1);
     --color-on-primary: #ffffff;
-    
+
+    /* ========================================================================
+       TIBETAN ACCENTS - Saffron gold and turquoise
+       ========================================================================
+       Maroon (monastery walls, robes) stays the brand colour. Gold (roof trim,
+       thangka borders) and turquoise (the stone) are accents only: rules,
+       ornaments, labels, badges. Gold is too light for small text on cream.
+    */
+    --color-gold: #c8952c;          /* ornaments, rules, stars - decorative only */
+    --color-gold-soft: #f3e4c4;
+    --color-turquoise: #1d6b6e;     /* labels, badges (WCAG: 6.0:1 on white) */
+    --color-turquoise-soft: #dcefee;
+
     /* ========================================================================
        INTERACTION COLORS - Semantic States
        ========================================================================
@@ -126,9 +139,9 @@
     --color-accent-subtle: var(--color-primary-lighter);
     --color-text-on-accent: var(--color-on-primary);
     --tibetan-red: var(--color-primary);
-    --tibetan-blue: var(--color-primary-dark);
-    --tibetan-yellow: var(--color-primary-light);
-    --tibetan-gold: var(--color-primary-light);
+    --tibetan-blue: var(--color-turquoise);
+    --tibetan-yellow: var(--color-gold);
+    --tibetan-gold: var(--color-gold);
     --white: var(--color-surface);
     --light-gray: var(--color-surface-alt);
     --dark-gray: var(--color-text);

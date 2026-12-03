@@ -6,11 +6,43 @@
     <title>Datenschutzerklärung - Lamu Momo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-    <!-- Navbar will be loaded here by JavaScript -->
+    <nav class="navbar" aria-label="Hauptnavigation">
+        <div class="navbar-container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/lamu-momo-logo.svg" alt="Lamu Momo" class="navbar-logo-img">
+                </a>
+            </div>
+
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="index.html#about">Über Uns</a></li>
+                    <li><a href="index.html#menu">Speisekarte</a></li>
+                    <li><a href="index.html#service">Service</a></li>
+                    <li><a href="index.html#testimonials">Bewertungen</a></li>
+                    <li><a href="index.html#faq">Häufige Fragen</a></li>
+                </ul>
+                <div class="nav-menu-info nav-mobile-only">
+                    <p class="nav-menu-greeting"><span lang="bo">བཀྲ་ཤིས་བདེ་ལེགས།</span> Tashi Delek</p>
+                    <p>Zentrum Regensdorf · Di–Sa 11–20 Uhr</p>
+                    <a href="https://wa.me/41768374488?text=Hallo!%20Ich%20möchte%20gerne%20Momos%20bestellen%3A%0A%0A%E2%80%93%20Rind-Momos%3A%20__%20Stück%0A%E2%80%93%20Vegi-Momos%3A%20__%20Stück%0A%0AAbholung%20um%3A%20__%20Uhr%0AName%3A%20__" class="btn nav-menu-order">Per WhatsApp bestellen</a>
+                </div>
+            </div>
+
+            <div class="navbar-right">
+                <a href="https://wa.me/41768374488?text=Hallo!%20Ich%20möchte%20gerne%20Momos%20bestellen%3A%0A%0A%E2%80%93%20Rind-Momos%3A%20__%20Stück%0A%E2%80%93%20Vegi-Momos%3A%20__%20Stück%0A%E2%80%93%20Frittierte%20Momos%3A%20__%20Stück%0A%E2%80%93%20Frittierte%20Vegi-Momos%3A%20__%20Stück%0A%E2%80%93%20Frittierte%20Shabhalep%3A%20__%20Stück%0A%0AAbholung%20um%3A%20__%20Uhr%0AName%3A%20__" class="btn navbar-bestellen-btn">Bestellen</a>
+                <button class="hamburger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
 
     <section class="legal">
         <div class="legal-wrapper">
@@ -40,7 +72,33 @@
         </div>
     </section>
 
-    <!-- Footer will be loaded here by JavaScript -->
+    <footer>
+        <div class="footer-content">
+            <div class="address">
+                <h3>Adresse</h3>
+                <p>Lamu Momo<br>
+                Im Zentrum 1<br>
+                8105 Regensdorf<br>
+                Haupteingang West, Zentrum Regensdorf</p>
+            </div>
+            <div class="opening-hours">
+                <h3>Öffnungszeiten</h3>
+                <p>Dienstag - Samstag: 11:00 - 20:00</p>
+            </div>
+            <div class="contact-details">
+                <h3>Kontakt</h3>
+                <p>Telefon: +41 76 837 44 88<br>
+                Email: tenzin.lamu@icloud.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; <span id="year"></span> Lamu Momo. Alle Rechte vorbehalten.</p>
+            <p>
+                <a href="impressum.html">Impressum</a> |
+                <a href="datenschutz.html">Datenschutzerklärung</a>
+            </p>
+        </div>
+    </footer>
     <script src="script.js"></script>
 </body>
 </html> 
